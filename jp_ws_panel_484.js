@@ -69,5 +69,5 @@ $('__wsb').onclick=async()=>{const v=$('__wsk').value.trim();if(v)KOD=v;if(!KOD)
   let i=1,ard=0;const isci=async()=>{while(i<Q.length&&!dur){const o=Q[i++];try{const n=await isle(o);ard=0;lg('✅ '+o.c+': '+n+' → '+o.n)}catch(e){hata.push(o.c);lg('❌ '+o.c+': '+e.message,'#c00');if(++ard>=4){dur=true;lg('Üst üste 4 hata, durduruldu','#c00')}}st(L.filter(o=>ok.has(o.k)).length+' / '+L.length+' ürün tamam'+(hata.length?', '+hata.length+' hatalı':''));await sl(300)}};
   await Promise.all([isci(),isci()]);st((dur?'Durdu: ':'Bitti: ')+L.filter(o=>ok.has(o.k)).length+' / '+L.length+' ürün tamam'+(hata.length?' • hatalı: '+hata.join(', '):''))
  }catch(e){lg('HATA: '+e.message+' (durduruldu)','#c00');st('Hata ile durdu')}
- window.__wsbitti=1;$('__wsb').disabled=false;$('__wsb').textContent='Kalanlara devam et'};
+ window.__wsbitti=1;if(!hata.length&&!dur&&L.every(o=>ok.has(o.k))&&window.__sonraki){lg('Görseller tamam, linkler ve renk seçenekleri başlıyor','#036');const q=KOD;KOD='';setTimeout(()=>window.__sonraki(q),1000);return}$('__wsb').disabled=false;$('__wsb').textContent='Kalanlara devam et'};
 return 'panel hazır '+L.length+' ürün, daha önce biten '+L.filter(o=>ok.has(o.k)).length})()
